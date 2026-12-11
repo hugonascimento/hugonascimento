@@ -92,5 +92,7 @@ jobs:
 
             git remote set-url origin https://x-access-token:${MY_PAT}@github.com/${{ github.repository }}.git
 
+            # Another run may have pushed since checkout.
+            git pull --rebase origin main
             git push origin main
           fi
