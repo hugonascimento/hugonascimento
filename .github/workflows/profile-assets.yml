@@ -46,7 +46,11 @@ jobs:
         run: |
           rm -f assets/snake.svg
           rm -f assets/snake-dark.svg
-          rm -f assets/langs.png
+
+      # Only remove langs.png when it will be regenerated in this run.
+      - name: Remove previous language stats
+        if: steps.schedule.outputs.run_language_stats == 'true'
+        run: rm -f assets/langs.png
 
       - name: Set up Python
         if: steps.schedule.outputs.run_language_stats == 'true'
